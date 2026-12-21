@@ -1,294 +1,445 @@
-# Awesome WireGuard [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-A curated, link-checked list of WireGuard and Tailscale tools: mesh VPNs such as Tailscale, Headscale, NetBird and Netmaker, self-hosted servers with web UIs, clients, installers, deployment tooling, guides and services.
+# Awesome WireGuard [![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
 
-![Projects](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flf3551.github.io%2Fawesome-wireguard%2Fprojects.json&query=%24.count&label=projects&color=88171a) ![GitHub stars of listed projects](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flf3551.github.io%2Fawesome-wireguard%2Fprojects.json&query=%24.totalStars&label=stars%20of%20listed%20projects&color=88171a) [![Link check](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml/badge.svg)](https://github.com/LF3551/awesome-wireguard/actions/workflows/links.yml)
+<br />
+<div align="center">
+  <img width="581" src="https://raw.githubusercontent.com/cedrickchee/awesome-wireguard/master/assets/banner.png">
+</div>
+<br />
 
-⭐ If this list saves you time, star it: stars help other people find it. For the maintainer's other lists and new ones, [follow @LF3551](https://github.com/LF3551).
+> A curated list of WireGuard tools, projects, and resources.
 
-Links are re-checked every week, and projects without a commit for 18 months move to a separate section. **[Search and sort every project by GitHub stars and recent activity](https://lf3551.github.io/awesome-wireguard/)**, or take the list with its GitHub data as [projects.json](https://lf3551.github.io/awesome-wireguard/projects.json).
+WireGuard® - fast, modern, secure VPN tunnel.
 
-[WireGuard](https://www.wireguard.com/) is a fast, modern VPN protocol built into the Linux kernel since version 5.6. It is a point-to-point tunnel: you create keys and configs yourself. Tools in this list add what plain WireGuard leaves out: web UIs, access control, NAT traversal and mesh networking.
+_You can see the updates on [Twitter](https://twitter.com/awesome-wireguard) (coming soon)_
+
+> Please, help organize these resources so that they are easy to find and understand for newcomers. See how to [Contribute][contributing] for tips!
+
+_If you see a link here that is not (any longer) a good fit, you can fix it by submitting a [pull request][editreadme] to improve this file. Thank you!_
+
+---
+
+## Status Badges
+
+We use emoji to determine repository status.
+
+:green_circle: **active** repos (last commit date is less than 3 months)
+
+:yellow_circle: **stale** repos (last commit date is more than 6 months)
+
+:red_circle: **inactive** repos (last commit date is more than 1 year)
+
+:black_circle: repos that **were superseded**
+
+:blue_square: repos that **were code completed**
+
+:grey_question: repos that **weren't found** (broken link)
+
+---
 
 ## Contents
 
-- [Choosing a tool](#choosing-a-tool)
-- [Use the data](#use-the-data)
-- [Official resources](#official-resources)
-- [Mesh VPNs built on WireGuard](#mesh-vpns-built-on-wireguard)
-- [Tailscale ecosystem](#tailscale-ecosystem)
-- [Overlay and zero-trust networks beyond WireGuard](#overlay-and-zero-trust-networks-beyond-wireguard)
-- [Self-hosted servers and web UIs](#self-hosted-servers-and-web-uis)
-- [Installers and config generators](#installers-and-config-generators)
-- [Tools and libraries](#tools-and-libraries)
-- [Desktop clients](#desktop-clients)
-- [Deployment](#deployment)
-- [Implementations](#implementations)
-- [Services built on WireGuard](#services-built-on-wireguard)
-- [Guides and articles](#guides-and-articles)
-- [Talks and videos](#talks-and-videos)
-- [Communities](#communities)
-- [Inactive projects](#inactive-projects)
-- [FAQ](#faq)
+<details>
 
-## Choosing a tool
+<summary><b>Expand Table of Contents</b></summary>
 
-| If you want                                    | Look at                         | Built on       | Control plane                     |
-| ---------------------------------------------- | ------------------------------- | -------------- | --------------------------------- |
-| One server and a few peers, full control       | wg-quick                        | WireGuard      | None, you manage keys and configs |
-| A server you manage from a browser             | wg-easy, WGDashboard, wg-portal | WireGuard      | Web UI on your server             |
-| A mesh that works with no setup                | Tailscale                       | WireGuard      | Hosted by Tailscale               |
-| Tailscale clients with your own control server | Headscale                       | WireGuard      | Self-hosted, open source          |
-| An open-source mesh with SSO                   | NetBird                         | WireGuard      | Self-hosted or NetBird cloud      |
-| Automated WireGuard networks you host          | Netmaker                        | WireGuard      | Self-hosted                       |
-| WireGuard access with SSO and 2FA              | Defguard                        | WireGuard      | Self-hosted                       |
-| A large overlay with your own CA               | Nebula                          | Noise protocol | You run the lighthouses           |
-| Virtual Ethernet networks                      | ZeroTier                        | Own protocol   | Hosted or self-hosted controllers |
+- [What is WireGuard](#what-is-wireguard)
+- [Official Resources](#official-resources)
+- [Where to Start](#where-to-start)
+- [Projects](#projects)
+  - [Tools](#tools)
+  - [Mesh Network](#mesh-network)
+  - [Deployment](#deployment)
+    - [Container](#container)
+  - Monitoring
+  - Security
+    - Protocol
+    - Encryption
+  - Runtime
+  - [User Interface](#user-interface)
+    - [Terminal / CLI](#terminal--cli)
+    - [Web](#web)
+    - [Desktop](#desktop)
+    - [Dashboards](#dashboards)
+  - Development
+    - Development Environment
+    - Testing
+    - Boilerplate
+  - Homeserver
+  - [Services based on WireGuard](#services-based-on-wireguard)
+    - [Cloud Service](#cloud-service)
+    - [VPN](#vpn)
+  - [Extensions / Plugins](#extensions--plugins)
+  - Optimization
+  - Language Bindings
+  - [Alternative Implementations](#alternative-implementations)
+- [Useful Resources](#useful-resources)
+  - [Blog Posts](#blog-posts)
+  - [Articles](#articles)
+  - [Demos and Examples](#demos-and-examples)
+  - [Good Tips](#good-tips)
+  - [Tutorials](#tutorials)
+  - [Videos](#videos)
+  - [Books](#books)
+  - [Podcasts and Interviews](#podcasts-and-interviews)
+  - [Presentations](#presentations)
+  - [Newsletters](#newsletters)
+- Uncategorized
+- [Communities and Meetups](#communities-and-meetups)
+  - [English](#english)
+  - Chinese
 
-For a deeper comparison of plain WireGuard and Tailscale, see the guides below.
+</details>
 
-## Use the data
+---
 
-Every week the list is published with live GitHub data for each repository: stars, forks, last commit, language, license and whether it is archived. Build on it, compare projects, or feed it to your tools.
+## What is WireGuard
 
-```js
-const { projects } = await (await fetch('https://lf3551.github.io/awesome-wireguard/projects.json')).json();
-const active = projects.filter((p) => p.github && !p.github.archived).sort((a, b) => b.github.stars - a.github.stars);
-```
+> WireGuard® is an extremely simple yet fast and modern VPN that utilizes 
+> state-of-the-art cryptography. It aims to be faster, simpler, leaner, and more 
+> useful than IPsec, while avoiding the massive headache. It intends to be 
+> considerably more performant than OpenVPN. WireGuard is designed as a general 
+> purpose VPN for running on embedded interfaces and super computers alike, 
+> fit for many different circumstances. Initially released for the Linux kernel, 
+> it is now cross-platform (Windows, macOS, BSD, iOS, Android) and widely 
+> deployable. It is currently under heavy development, but already it might 
+> be regarded as the most secure, easiest to use, and simplest VPN solution 
+> in the industry.
 
-The searchable list registers a WebMCP tool, `search_projects`, so AI agents in the browser can query it too.
+_Source: [Official WireGuard project website](https://www.wireguard.com/)_
 
-## Official resources
+## Official Resources
+  
+- [Next Generation Kernel Network Tunnel](https://www.wireguard.com/papers/wireguard.pdf) [PDF] - Whitepaper.
+- [WireGuard Docs](https://github.com/pirate/wireguard-docs) - Unofficial WireGuard documentation.
 
-- [WireGuard whitepaper](https://www.wireguard.com/papers/wireguard.pdf) - Whitepaper by Jason A. Donenfeld.
-- [Quick Start](https://www.wireguard.com/quickstart/) - Official WireGuard quick start.
+## Where to Start
+
+- [Quick Start](https://www.wireguard.com/quickstart/) - Official quick start.
+
+---
+
+## Projects
+
+### Tools
+
 - [wg-quick](https://git.zx2c4.com/wireguard-tools/about/src/man/wg-quick.8) - Official cross-platform tool to set up a WireGuard interface simply.
-- [WireGuard Docs](https://github.com/pirate/wireguard-docs) - Unofficial but comprehensive WireGuard documentation.
-- [Presentations by Jason A. Donenfeld](https://www.wireguard.com/presentations/) - Presentations by WireGuard author Jason A. Donenfeld.
-
-## Mesh VPNs built on WireGuard
-
-Tools that connect many devices into one private network and handle keys, NAT traversal and access rules for you.
-
-- [Headscale](https://github.com/juanfont/headscale) - Open-source, self-hosted implementation of the Tailscale control server.
-- [innernet](https://github.com/tonarino/innernet) - Private network system built on WireGuard, similar in goals to Nebula and Tailscale.
-- [Kilo](https://github.com/squat/kilo) - Multi-cloud network overlay built on WireGuard and designed for Kubernetes.
-- [NetBird](https://github.com/netbirdio/netbird) - Open-source zero-trust networking platform built on WireGuard, self-hostable or cloud.
-- [Netmaker](https://github.com/gravitl/netmaker) - Platform that automates WireGuard networks from homelab to enterprise, with a self-hosted server.
-- [svenstaro/wiresmith](https://github.com/svenstaro/wiresmith) - Auto-config WireGuard clients into a mesh.
-- [Tailscale](https://github.com/tailscale/tailscale) - WireGuard-based mesh VPN with a hosted control plane; the client is open source (BSD-3-Clause).
-- [Underpass](https://getunderpass.com/) - Hosted WireGuard mesh VPN for Windows, macOS and Linux with NAT traversal, relay fallback, access rules and exit nodes; the control server is closed source.
-
-## Tailscale ecosystem
-
-Add-ons, dashboards and integrations around Tailscale and its open-source control server Headscale.
-
-- [caddy-tailscale](https://github.com/tailscale/caddy-tailscale) - Caddy plugin that integrates Tailscale; experimental.
-- [golink](https://github.com/tailscale/golink) - Private shortlink service for your tailnet.
-- [Headplane](https://github.com/tale/headplane) - Feature-complete web UI for Headscale.
-- [Headscale UI](https://github.com/gurucomputing/headscale-ui) - Web frontend for the Headscale coordination server.
-- [ionscale](https://github.com/jsiebens/ionscale) - Lightweight, self-hosted implementation of the Tailscale control server, an alternative to Headscale.
-- [tailmux](https://github.com/GrowlyX/tailmux) - Client that joins several Tailscale and Headscale tailnets at the same time and sends each connection to the tailnet that owns it, through a TUN device or a SOCKS5 and HTTP proxy, on macOS, Windows and Linux.
-- [Tailscale Kubernetes operator](https://tailscale.com/kb/1236/kubernetes-operator) - Exposes Kubernetes services to a tailnet and gives cluster workloads access to tailnet devices.
-- [tailscale-mcp](https://github.com/YawLabs/tailscale-mcp) - MCP server for managing a tailnet from AI assistants.
-- [tailscale-network-topology-mapper](https://github.com/SimplyMinimal/tailscale-network-topology-mapper) - Visualizes Tailscale ACL rules as an interactive network graph.
-- [tclip](https://github.com/tailscale-dev/tclip) - Pastebin from Tailscale that runs inside a tailnet.
-- [TSDProxy](https://github.com/almeidapaulopt/tsdproxy) - Automatic Tailscale reverse proxy for Docker containers, configured with labels.
-- [tsidp](https://github.com/tailscale/tsidp) - OpenID Connect identity provider that signs users in with their Tailscale identity.
-- [tsnet](https://tailscale.com/kb/1244/tsnet) - Go library for embedding a Tailscale node in a program, so it joins a tailnet as its own device.
-- [unbraid](https://github.com/quiet-crafts/unbraid) - Android and macOS client that runs Tailscale alongside several WireGuard exits at once, so you can choose the exit for each app.
-
-## Overlay and zero-trust networks beyond WireGuard
-
-Not WireGuard-based, but often compared with it when choosing an overlay network.
-
-- [Nebula](https://github.com/slackhq/nebula) - Scalable overlay networking tool focused on performance, simplicity and security; not WireGuard-based.
-- [Pangolin](https://github.com/fosrl/pangolin) - Self-hostable platform for secure, identity-aware access to apps and infrastructure.
-- [ZeroTier](https://github.com/zerotier/ZeroTierOne) - Peer-to-peer virtual Ethernet networks with its own protocol; not WireGuard-based.
-
-## Self-hosted servers and web UIs
-
-Run your own WireGuard server and manage peers from a browser.
-
-- [brsyuksel/wghttp](https://github.com/brsyuksel/wghttp/) - Lightweight, zero-log HTTP server for managing WireGuard devices and peers.
-- [Defguard](https://github.com/DefGuard/defguard) - Open-core zero-trust access platform on WireGuard, with SSO and 2FA/MFA.
-- [Firezone](https://github.com/firezone/firezone) - Self-hostable remote access platform; the project started as a WireGuard-based alternative to OpenVPN Access Server.
-- [freifunkMUC/wg-access-server](https://github.com/freifunkMUC/wg-access-server) - An all-in-one WireGuard VPN solution with a Web UI for connecting devices.
-- [h44z/wg-portal](https://github.com/h44z/wg-portal) - WireGuard configuration portal with LDAP integration.
-- [wg-easy/wg-easy](https://github.com/wg-easy/wg-easy) - Run a WireGuard VPN server with a web-based admin UI.
-- [WGDashboard](https://github.com/WGDashboard/WGDashboard) - Dashboard for managing WireGuard, written in Python and Vue.js.
-- [WireBuddy](https://github.com/Gill-Bates/wirebuddy) - Self-hosted WireGuard management with DNS filtering, analytics and one-click mobile setup.
-- [Wiresteward](https://github.com/utilitywarehouse/wiresteward) - A WireGuard peer manager with OAuth2 authentication.
-
-## Installers and config generators
-
-Scripts and generators that write WireGuard configs, set up servers or give you a terminal UI.
-
-- [amneziawg-installer](https://github.com/bivlked/amneziawg-installer) - One-command installer for an AmneziaWG server on Ubuntu or Debian.
-- [AndrianBdn/wg-cmd](https://github.com/AndrianBdn/wg-cmd) - Terminal UI for a simple WireGuard VPN setup, with QR codes and a setup wizard.
-- [angristan/WireGuard-install](https://github.com/angristan/wireguard-install) - WireGuard VPN installer for Linux servers.
-- [b-m-f/wired](https://github.com/b-m-f/wired) - WireGuard network configuration generator with support for multiple topologies, written in Rust.
-- [Cascade Control](https://github.com/freeon1989/CascadeControl/) - Local panel that installs an AmneziaWG and VLESS Reality cascade (entry, transit, exit) on your own VPS nodes, with automatic exit failover.
-- [dsnet](https://github.com/naggie/dsnet/) - Manages a centralised WireGuard VPN with key generation and address allocation.
 - [easy-wg-quick](https://github.com/burghardt/easy-wg-quick) - Creates Wireguard configuration for hub and peers with ease.
-- [NoctHost WireGuard config generator](https://nocthost.com/tools/wireguard-config-generator) - Browser-based generator for a server wg0.conf with NAT rules and up to 10 client configs, with keys created locally through the Web Crypto API.
-- [Nyr/wireguard-install](https://github.com/Nyr/wireguard-install) - WireGuard road warrior installer for Ubuntu, Debian, CentOS and Fedora.
-- [PiVPN](https://github.com/pivpn/pivpn) - VPN installer scripts designed for Raspberry Pi.
-- [psyhomb/wireguard-tools](https://github.com/psyhomb/wireguard-tools) - WireGuard helper scripts.
-- [Simple-WG-Config-Generator](https://github.com/ygguser/Simple-WG-Config-Generator) - Web-based generator of WireGuard configuration files.
-- [vortix](https://github.com/Harry-kp/vortix) - Terminal UI for WireGuard and OpenVPN with multi-tunnel control, telemetry and leak guard.
-- [WireGuard-Manager](https://github.com/complexorganizations/wireguard-manager) - Installer and manager for a self-hosted WireGuard VPN.
+![GitHub last commit](https://img.shields.io/github/last-commit/burghardt/easy-wg-quick?style=flat-square&color=informational) :green_circle:
+- [dsnet](https://github.com/naggie/dsnet/) - Simple command to manage a centralised wireguard VPN. Think wg-quick but quicker: key generation + address allocation.
+![GitHub last commit](https://img.shields.io/github/last-commit/naggie/dsnet?style=flat-square&color=informational) :green_circle:
+- [wgctrl](https://github.com/WireGuard/wgctrl-go) - Package wgctrl enables control of WireGuard interfaces on multiple platforms.
+![GitHub last commit](https://img.shields.io/github/last-commit/WireGuard/wgctrl-go?style=flat-square&color=informational) :red_circle: 
+- [wgzero](https://github.com/finzzz/wgzero) - Zero overhead wireguard setup.
+![GitHub last commit](https://img.shields.io/github/last-commit/finzzz/wgzero?style=flat-square&color=informational) :red_circle:
+- [wg-make](https://github.com/tevino/wg-make) - A tool to help set up WireGuard based networks. Currently, it generates configurations for peers according to a single configuration file.
+![GitHub last commit](https://img.shields.io/github/last-commit/tevino/wg-make?style=flat-square&color=informational) :red_circle:
+- [onetun](https://github.com/aramperes/onetun) - A user-space WireGuard port-forwarder -- access ports running on peers in your WireGuard network from any device; without having to install WireGuard locally or without root access (no iptables configs).
+![GitHub last commit](https://img.shields.io/github/last-commit/aramperes/onetun?style=flat-square&color=informational) :green_circle:
+- [wireproxy](https://github.com/octeep/wireproxy) - A userspace WireGuard client that connects to a WireGuard peer, and exposes a SOCKS5 proxy. (Use cases: Setting up WG as a VPN requires special privilege. It tells the kernel to create a special network interface to handle WG connection. This can get messy if you do not have any special permission (i.e., root), if you do not have proper firewall configuration, or if you want to connect to multiple WG peers at once. wireproxy static tunneling is basically openssh `-D`, which supports SOCKS5 protocols.)
+![GitHub last commit](https://img.shields.io/github/last-commit/octeep/wireproxy?style=flat-square&color=informational) :green_circle:
+- [wireguard-manager-and-api](https://github.com/Mawthuq-Software/wireguard-manager-and-api) - A tool for rotating the keys on peers to increase their privacy by removing their IP address from memory.
+![GitHub last commit](https://img.shields.io/github/last-commit/Mawthuq-Software/wireguard-manager-and-api?style=flat-square&color=informational) :red_circle:
+- [sandialabs/wiretap](https://github.com/sandialabs/wiretap) - Wiretap is a transparent, VPN-like proxy server that tunnels traffic via WireGuard and requires no special privileges to run.
+![GitHub last commit](https://img.shields.io/github/last-commit/sandialabs/wiretap?style=flat-square&color=informational) :green_circle:
+- [coder/wush](https://github.com/coder/wush) - Simplest and fastest way to transfer files between computers via WireGuard.
+![GitHub last commit](https://img.shields.io/github/last-commit/coder/wush?style=flat-square&color=informational) :green_circle:
 
-## Tools and libraries
+### Mesh Network
 
-Userspace proxies, control libraries, port forwarders and other building blocks.
+- [Tailscale](https://tailscale.com/) - Tailscale is a WireGuard-based app that makes secure, private networks easy for teams of any scale.
+- [Headscale](https://github.com/juanfont/headscale) - An open source implementation of the Tailscale control server.
+![GitHub last commit](https://img.shields.io/github/last-commit/juanfont/headscale?style=flat-square&color=informational) :green_circle:
+- [innernet](https://github.com/tonarino/innernet) - A private network system that uses WireGuard under the hood. It is similar in its goals to Slack's nebula or Tailscale.
+![GitHub last commit](https://img.shields.io/github/last-commit/tonarino/innernet?style=flat-square&color=informational) :green_circle:
+- [Kilo](https://github.com/squat/kilo) - Kilo is a multi-cloud network overlay built on WireGuard and designed for Kubernetes (k8s + wg = kg).
+![GitHub last commit](https://img.shields.io/github/last-commit/squat/kilo?style=flat-square&color=informational) :green_circle:
+- [NetBird](https://github.com/netbirdio/netbird) - (Previously Wiretrustee) NetBird is an open-source VPN management platform built on top of WireGuard® making it easy to create secure private networks for your organization or home. Technically, it creates an overlay network using ICE protocol (WebRTC) to negotiate P2P connections and WG (kernel module, when possible) to create a fast and encrypted tunnel between machines, falling back to relay (TURN) in case a P2P connection isn't possible. Pretty much just a client app is needed, the rest is done by the software. Their vision is to go beyond traditional VPN by bringing advanced NetSec (Zero Trust security model) like OpenZiti.
+![GitHub last commit](https://img.shields.io/github/last-commit/netbirdio/netbird?style=flat-square&color=informational) :green_circle:
+- [wesher](https://github.com/costela/wesher) - wesher creates and manages an encrypted mesh overlay network across a group of nodes.
+![GitHub last commit](https://img.shields.io/github/last-commit/costela/wesher?style=flat-square&color=informational) :green_circle:
+- [gravitl/netmaker](https://github.com/gravitl/netmaker) - Netmaker is a VPN platform that automates WireGuard from homelab to enterprise. The key distinctions in their solutions are: fast because it can use kernel WireGuard (instead of userspace WireGuard, which is slower), tailored towards the Cloud and Kubernetes, and fully self-hostable.
+![GitHub last commit](https://img.shields.io/github/last-commit/gravitl/netmaker?style=flat-square&color=informational) :green_circle:
+- [HarvsG/WireGuardMeshes](https://github.com/HarvsG/WireGuardMeshes) - Compare WireGuard mesh tools.
+![GitHub last commit](https://img.shields.io/github/last-commit/HarvsG/WireGuardMeshes?style=flat-square&color=informational) :green_circle:
+- [svenstaro/wiresmith](https://github.com/svenstaro/wiresmith) - Auto-config WireGuard clients into a mesh ![GitHub last commit](https://img.shields.io/github/last-commit/svenstaro/wiresmith?style=flat-square&color=informational) :green_circle:
 
-- [bitwister/twine](https://github.com/bitwister/twine) - Label-based route and port forwarding for Docker containers through a WireGuard container.
-- [coder/wush](https://github.com/coder/wush) - Transfers files between computers over WireGuard.
-- [libtailscale](https://github.com/tailscale/libtailscale) - C library for embedding a Tailscale node in applications written in other languages.
-- [nr-wg-mtu-finder](https://github.com/nitred/nr-wg-mtu-finder) - Finds optimal MTU values for a WireGuard server and peer to maximize transfer speed.
-- [onetun](https://github.com/aramperes/onetun) - User-space WireGuard port forwarder: reach ports on peers without installing WireGuard locally.
-- [sandialabs/wiretap](https://github.com/sandialabs/wiretap) - Transparent, VPN-like proxy server that tunnels traffic via WireGuard and needs no special privileges.
-- [Tether](https://github.com/viktor-svirsky/tether) - An iOS app that runs a WireGuard server on the iPhone and shares its cellular data with laptops, tablets and routers as the phone's own traffic.
-- [tun2socks](https://github.com/xjasonlyu/tun2socks) - Forwards traffic from a TUN device to a proxy, built on the gVisor TCP/IP stack.
-- [wireguard-tools](https://github.com/WireGuard/wireguard-tools) - Official command-line tools wg and wg-quick (GitHub mirror).
-- [wireproxy](https://github.com/octeep/wireproxy) - A userspace WireGuard client that connects to a WireGuard peer, and exposes a SOCKS5 proxy.
+### Deployment
 
-## Desktop clients
+- [WireHole](https://github.com/IAmStoxe/wirehole) - A combination of WireGuard, Pi-hole, and Unbound in a docker-compose project with the intent of enabling users to quickly and easily create a personally managed full or split-tunnel WireGuard VPN with ad blocking capabilities thanks to Pi-hole, and DNS caching, additional privacy options, and upstream providers via Unbound.
+![GitHub last commit](https://img.shields.io/github/last-commit/IAmStoxe/wirehole?style=flat-square&color=informational) :red_circle:
+- [Autowire](https://github.com/elghazal-a/autowire) - Automatically configure Wireguard interfaces in distributed system. It supports Consul as backend.
+![GitHub last commit](https://img.shields.io/github/last-commit/elghazal-a/autowire?style=flat-square&color=informational) :red_circle:
+- [Cloudblock](https://github.com/chadgeary/cloudblock) - Deploys WireGuard VPN, Pi-Hole DNS Ad-blocking, and DNS over HTTPS in a cloud provider - or locally - using Terraform and Ansible.
+![GitHub last commit](https://img.shields.io/github/last-commit/chadgeary/cloudblock?style=flat-square&color=informational) :green_circle:
+- [ansible-role-wireguard](https://github.com/githubixx/ansible-role-wireguard) - Ansible role for installing WireGuard VPN. Supports Ubuntu, Debian, Archlinx, Fedora and CentOS.
+![GitHub last commit](https://img.shields.io/github/last-commit/githubixx/ansible-role-wireguard?style=flat-square&color=informational) :green_circle:
+- [terraform-aws-wireguard](https://github.com/jmhale/terraform-aws-wireguard) - Terraform module to deploy WireGuard on AWS.
+![GitHub last commit](https://img.shields.io/github/last-commit/jmhale/terraform-aws-wireguard?style=flat-square&color=informational) :red_circle:
+- [Firezone](https://github.com/firezone/firezone) - An open-source WireGuard-based VPN server alternative to OpenVPN Access Server. You can self-host this.
+![GitHub last commit](https://img.shields.io/github/last-commit/firezone/firezone?style=flat-square&color=informational) :green_circle:
+- [Algo VPN](https://github.com/trailofbits/algo) - Set up a DIY/personal VPN in the cloud. It is a set of Ansible scripts that simplify the setup of a personal WireGuard and IPsec VPN, open-sourced by Trail of Bits.
+![GitHub last commit](https://img.shields.io/github/last-commit/trailofbits/algo?style=flat-square&color=informational) :green_circle:
+- [freifunkMUC/wg-access-server](https://github.com/freifunkMUC/wg-access-server) - An all-in-one WireGuard VPN solution with a Web UI for connecting devices. This project aims to deliver a simple VPN solution for developers, homelab enthusiasts and anyone else feeling adventurous.
+![GitHub last commit](https://img.shields.io/github/last-commit/freifunkMUC/wg-access-server?style=flat-square&color=informational) :green_circle:
+- [WirtBot](https://github.com/b-m-f/WirtBot) - Think of it as a component that will allow you to extend your LAN over the Internet. WirtBot simplifies the process of creating your own private network into 3 steps. No registration, no accounts - Just a network that belongs to you. And it will always be completely free (except for the server/VPS you run it on).
+![GitHub last commit](https://img.shields.io/github/last-commit/b-m-f/WirtBot?style=flat-square&color=informational) :red_circle: 
+- [seashell/drago](https://github.com/seashell/drago) - A self-hosted and flexible configuration manager designed to make it simple to configure secure network overlays spanning heterogeneous nodes via a Web UI.
+![GitHub last commit](https://img.shields.io/github/last-commit/seashell/drago?style=flat-square&color=informational) :red_circle:
 
-Graphical clients and tray apps.
+#### Container
 
-- [Amnezia Monitor](https://github.com/freeon1989/amnezia-monitor/) - Read-only SSH dashboard for self-hosted AmneziaVPN and AmneziaWG servers, with a Windows app and Android/macOS companions.
-- [Trayscale](https://github.com/DeedleFake/trayscale) - Unofficial GTK app for Linux that controls the Tailscale client from the desktop.
-- [TunnlTo/desktop-app](https://github.com/TunnlTo/desktop-app) - Lightweight WireGuard client for Windows built for split tunneling.
-- [WG Split VPN](https://github.com/DaniilNadeo/wg-split-vpn) - Windows GUI for WireGuard with per-app split tunneling, multiple profiles and regional domain bypass, built on sing-box.
-- [wg-fleet](https://github.com/OTFRenji/wg-fleet) - Windows app that manages WireGuard peers across several VPS servers over SSH.
-- [WireGuardStatusbar](https://github.com/aequitas/macos-menubar-wireguard) - Menu bar icon for WireGuard and wg-quick on macOS.
-- [WireGUI](https://github.com/henri26mobu/wiregui) - Graphical interface for WireGuard on Linux and macOS.
+- [linuxserver/docker-wireguard](https://github.com/linuxserver/docker-wireguard) - A WireGuard container image brought to you by LinuxServer.io. Not all image authors are as great as LinuxServer.io team.
+![GitHub last commit](https://img.shields.io/github/last-commit/linuxserver/docker-wireguard?style=flat-square&color=informational) :green_circle:
+- [cmulk/wireguard-docker](https://github.com/cmulk/wireguard-docker) - A Docker image and configuration for a simple personal VPN, used for the goal of security over insecure (public) networks, not necessarily for Internet anonymity. There are currently 3 flavors.
+![GitHub last commit](https://img.shields.io/github/last-commit/cmulk/wireguard-docker?style=flat-square&color=informational) :red_circle:
+- [masipcat/wireguard-go-docker](https://github.com/masipcat/wireguard-go-docker) - WireGuard docker image.
+![GitHub last commit](https://img.shields.io/github/last-commit/masipcat/wireguard-go-docker?style=flat-square&color=informational) :green_circle:
+- [bitwister/twine](https://github.com/bitwister/twine) - Label based route/port forwarding management tool for Docker that can be used to easily route traffic of containers from/to Wireguard container, while preserving full network isolation. ![GitHub last commit](https://img.shields.io/github/last-commit/bitwister/twine?style=flat-square&color=informational)
 
-## Deployment
+### Monitoring
 
-Docker images, Ansible roles, Terraform and one-click setups.
+- [MindFlavor/prometheus_wireguard_exporter](https://github.com/MindFlavor/prometheus_wireguard_exporter) - A Prometheus exporter for WireGuard, very light on your server resources.
+![GitHub last commit](https://img.shields.io/github/last-commit/MindFlavor/prometheus_wireguard_exporter?style=flat-square&color=informational) :red_circle:
 
-- [Algo VPN](https://github.com/trailofbits/algo) - Ansible scripts from Trail of Bits that set up a personal WireGuard and IPsec VPN in the cloud.
-- [ansible-role-wireguard](https://github.com/githubixx/ansible-role-wireguard) - Ansible role that installs WireGuard on Debian, Ubuntu, Fedora, CentOS and other Linux distributions.
-- [auto-vpn](https://github.com/g1ibby/auto-vpn) - Deploys on-demand, temporary WireGuard servers on VPS providers such as Vultr or Linode, with automated cleanup.
-- [fly-tailscale-exit](https://github.com/patte/fly-tailscale-exit) - Runs Tailscale exit nodes in many regions on Fly.io, deployed with GitHub Actions.
-- [linuxserver/docker-wireguard](https://github.com/linuxserver/docker-wireguard) - WireGuard container image from LinuxServer.io.
-- [masipcat/wireguard-go-docker](https://github.com/masipcat/wireguard-go-docker) - WireGuard Docker image.
-- [Tailscale GitHub Action](https://github.com/tailscale/github-action) - Connects a GitHub Actions runner to a tailnet so workflows can reach private hosts.
-- [WireHole](https://github.com/IAmStoxe/wirehole) - WireGuard, Pi-hole and Unbound in one Docker-compose project for a personal VPN with ad blocking.
+### Security
 
-## Implementations
+####  Protocol
 
-The protocol outside the Linux kernel: userspace, other operating systems and embedded devices.
+#### Encryption
 
-- [amneziawg-go](https://github.com/amnezia-vpn/amneziawg-go) - Go implementation of AmneziaWG, a WireGuard variant with traffic obfuscation.
-- [boringtun](https://github.com/cloudflare/boringtun) - Userspace WireGuard implementation in Rust by Cloudflare.
-- [NetBSD wg(4)](https://man.netbsd.org/wg.4) - Implementation by Ryota Ozaki, written in C.
-- [OpenBSD wg(4)](https://undeadly.org/cgi?action=article;sid=20200622052207) - Implementation by Matt Dunwoodie, written in C.
-- [smartalock/wireguard-lwip](https://github.com/smartalock/wireguard-lwip) - A C implementation of the WireGuard protocol intended to be used with the lwIP IP stack.
-- [wireguard-go](https://github.com/WireGuard/wireguard-go) - Official userspace Go implementation (GitHub mirror of git.zx2c4.com/wireguard-go).
+### Runtime
 
-## Services built on WireGuard
+### User Interface
 
-Commercial and free services that use WireGuard.
+#### Terminal / CLI
 
-- [BillingServ](https://www.billingserv.com/use-cases/vpn/) - WireGuard VPN provisioning and management platform with white-label apps and integrated billing.
-- [EasyGuard VPN](https://easyguard.app/) - Consumer VPN service with WireGuard-based apps for Windows, macOS, Android and iOS.
-- [Mullvad](https://github.com/mullvad/mullvadvpn-app) - Open-source VPN client for desktop and mobile; WireGuard is a supported protocol.
-- [Party VPN](https://partyvpn.com) - WireGuard and AmneziaWG VPN paid in cryptocurrency by the connected hour, with a REST API that creates VPNs and returns their configs.
-- [Warp](https://blog.cloudflare.com/1111-warp-better-vpn/) - Cloudflare announces WARP, a WireGuard-based consumer VPN.
-- [wgcf](https://github.com/ViRb3/wgcf) - Cross-platform, unofficial CLI for Cloudflare Warp.
-
-## Guides and articles
-
-Articles and tutorials that explain how WireGuard and Tailscale work in practice.
-
-- [Decoding WireGuard with Wireshark](https://blog.salrashid.dev/articles/2022/wireguard_wireshark/) - A simple guide on how to inspect WireGuard packets in Wireshark.
-- [Getting Started with WireGuard](https://miguelmota.com/blog/getting-started-with-wireguard/) - Introductory walkthrough for setting up WireGuard.
-- [Headscale: run your own Tailscale control plane](https://www.grep.tips/articles/headscale) - Replace Tailscale's hosted control server with one you run yourself, keeping the official clients and the WireGuard mesh.
-- [How Tailscale works](https://tailscale.com/blog/how-tailscale-works) - Tailscale engineers explain NAT traversal, DERP relays and key distribution.
-- [How to access a peer's local network](https://iliasa.eu/wireguard-how-to-access-a-peers-local-network/) - Reach a peer's local network without configuring split tunneling.
-- [How to easily configure WireGuard](https://www.stavros.io/posts/how-to-configure-wireguard/) - Tutorial on configuring WireGuard peers and interfaces.
-- [IPv6 WireGuard Peering at Fly.io](https://fly.io/blog/ipv6-wireguard-peering/) - How Fly.io uses WireGuard for IPv6 peering.
-- [Our User-Mode WireGuard Year](https://fly.io/blog/our-user-mode-wireguard-year/) - Fly.io engineers look back on a year of running user-mode WireGuard.
-- [Routing Docker Host And Container Traffic Through WireGuard](https://www.linuxserver.io/blog/routing-docker-host-and-container-traffic-through-wireguard) - Route Docker host and container traffic through a WireGuard tunnel.
-- [Routing Specific Docker Containers Through WireGuard VPN with systemd-networkd](https://www.eisfunke.com/article/docker-wireguard-systemd.html) - Route specific Docker containers through a WireGuard VPN using systemd-networkd.
-- [Set up WireGuard with wg-easy from Android](https://mobile-ssh.github.io/docs/cloud-vpn/) - Covers deploying wg-easy on your own server, reaching its admin UI over an SSH tunnel, and importing and verifying a WireGuard profile in Mobile SSH.
-- [SSH and User-mode IP WireGuard](https://fly.io/blog/ssh-and-user-mode-ip-wireguard/) - How Fly.io built SSH access on top of user-mode WireGuard.
-- [Tailscale vs WireGuard](https://www.alekseialeinikov.com/en/blog/topics/security/tailscale-vs-wireguard) - When plain WireGuard is enough, what Tailscale adds on top, and what to run at home or at work.
-- [Tailscale's human-scale networks are still controlled by Google and Microsoft](https://iliana.fyi/blog/tailscale-auth-and-threat-modeling/) - Threat-modeling Tailscale's authentication and its dependence on identity providers.
-- [Tunnel WireGuard via WebSockets](https://kirill888.github.io/notes/wireguard-via-websocket/) - Setting up WireGuard to work in restricted networks that block UDP traffic.
-- [What They Don’t Tell You About Setting Up A WireGuard VPN](https://dev.to/tangramvision/what-they-don-t-tell-you-about-setting-up-a-wireguard-vpn-1h2g) - Practical lessons from setting up a WireGuard VPN.
-- [WireGuard Endpoint Discovery and NAT Traversal using DNS-SD](https://www.jordanwhited.com/posts/wireguard-endpoint-discovery-nat-traversal/) - Endpoint discovery and NAT traversal for WireGuard peers using DNS-SD.
-- [WireGuard Gotchas with Multiple Tunnels](https://casavant.org/2020/10/10/wireguard-fwmark.html) - Pitfalls when running several WireGuard tunnels where one carries the default route.
 - [WireGuard in NetworkManager](https://blogs.gnome.org/thaller/2019/03/15/wireguard-in-networkmanager/) - Linux NetworkManager has WireGuard support.
-- [WireGuard VPN Road Warrior Setup](https://emanuelduss.ch/2018/09/29/wireguard-vpn-road-warrior-setup/) - Road warrior setup with split tunnelling.
-- [WireGuard with VRFs](https://margau.net/posts/2024-01-12-wireguard-vrf/) - Using WireGuard together with Linux VRF routing isolation.
+- [angristan/WireGuard-install](https://github.com/angristan/wireguard-install) - WireGuard VPN installer for Linux servers.
+![GitHub last commit](https://img.shields.io/github/last-commit/angristan/wireguard-install?style=flat-square&color=informational) :red_circle: 
+- [PiVPN](https://github.com/pivpn/pivpn) - The Simplest VPN installer (scripts), designed for Raspberry Pi.
+![GitHub last commit](https://img.shields.io/github/last-commit/pivpn/pivpn?style=flat-square&color=informational) :green_circle:
+- [Nyr/wireguard-install](https://github.com/Nyr/wireguard-install) - WireGuard road warrior installer for Ubuntu, Debian, CentOS and Fedora.
+![GitHub last commit](https://img.shields.io/github/last-commit/Nyr/wireguard-install?style=flat-square&color=informational) :green_circle:
+- [WireGuard-Manager](https://github.com/complexorganizations/wireguard-manager) - enables you to build your own vpn under a minute.
+![GitHub last commit](https://img.shields.io/github/last-commit/complexorganizations/wireguard-manager?style=flat-square&color=informational) :green_circle:
+- [wg-meshconf](https://github.com/k4yt3x/wg-meshconf) - WireGuard full mesh configuration generator.
+![GitHub last commit](https://img.shields.io/github/last-commit/k4yt3x/wg-meshconf?style=flat-square&color=informational) :red_circle:
+- [tun2socks](https://github.com/xjasonlyu/tun2socks) - Powered by gVisor TCP/IP stack.
+![GitHub last commit](https://img.shields.io/github/last-commit/xjasonlyu/tun2socks?style=flat-square&color=informational) :green_circle:
+- [guard](https://github.com/stellarproject/guard) - A gRPC server for managing wireguard tunnels.
+![GitHub last commit](https://img.shields.io/github/last-commit/stellarproject/guard?style=flat-square&color=informational) :red_circle:
+- [docker-wireguard-socks-proxy](https://github.com/kizzx2/docker-wireguard-socks-proxy) - Expose a WireGuard tunnel as a SOCKS5 proxy.
+![GitHub last commit](https://img.shields.io/github/last-commit/kizzx2/docker-wireguard-socks-proxy?style=flat-square&color=informational) :red_circle:
+- [wgctl](https://github.com/apognu/wgctl) - Utility to configure and manage your WireGuard tunnels.
+![GitHub last commit](https://img.shields.io/github/last-commit/apognu/wgctl?style=flat-square&color=informational) :red_circle:
+- [Wiresteward](https://github.com/utilitywarehouse/wiresteward) - A WireGuard peer manager with OAuth2 authentication.
+![GitHub last commit](https://img.shields.io/github/last-commit/utilitywarehouse/wiresteward?style=flat-square&color=informational) :green_circle:
+- [psyhomb/wireguard-tools](https://github.com/psyhomb/wireguard-tools) - WireGuard helper scripts.
+![GitHub last commit](https://img.shields.io/github/last-commit/psyhomb/wireguard-tools?style=flat-square&color=informational) :red_circle:
+- [b-m-f/wired](https://github.com/b-m-f/wired) - WireGuard network configuration generator with support for multiple topologies written in Rust
+![GitHub last commit](https://img.shields.io/github/last-commit/b-m-f/wired?style=flat-square&color=informational) :red_circle:
+- [muiquq/wgcfghelp](https://github.com/muqiuq/wgcfghelp) - Lightweight single binary CLI tool, roadwarrior peer management, config file generator, QR code image generator, MikroTik command generator. ![GitHub last commit](https://img.shields.io/github/last-commit/muqiuq/wgcfghelp?style=flat-square&color=informational) :green_circle:
+- [AndrianBdn/wg-cmd](https://github.com/AndrianBdn/wg-cmd) - WG Commander is a TUI for a simple WireGuard VPN setup. UI, QR Codes, Setup Wizard in the terminal.
+![GitHub last commit](https://img.shields.io/github/last-commit/AndrianBdn/wg-cmd?style=flat-square&color=informational) :green_circle:
 
-## Talks and videos
+#### Web
 
-- [How To Build Your Own Wireguard VPN Server in The Cloud](https://www.youtube.com/watch?v=7yC-gJtl9mQ) - Tutorial from Lawrence Systems on building a WireGuard server in the cloud.
-- [WireGuard: Next Generation Abuse-Resistant Kernel Network Tunnel](https://www.youtube.com/watch?v=eYztYCbV_8U) - Talk by WireGuard author Jason Donenfeld on what WireGuard does and how it works.
+- [VPNSmith WireGuard config generator](https://www.vpnsmith.com/en/tools/wireguard-config-generator) - Free online WireGuard config generator. Curve25519 keys are generated in the browser and nothing is sent to the server.
+- [vx3r/wg-gen-web](https://github.com/vx3r/wg-gen-web) - Simple Web based configuration generator for WireGuard.
+![GitHub last commit](https://img.shields.io/github/last-commit/vx3r/wg-gen-web?style=flat-square&color=informational) :red_circle:
+- [Subspace](https://github.com/subspacecommunity/subspace) - A simple WireGuard VPN server GUI.
+![GitHub last commit](https://img.shields.io/github/last-commit/subspacecommunity/subspace?style=flat-square&color=informational) :red_circle:
+- [WireGuard UI](https://github.com/EmbarkStudios/wg-ui) - WireGuard Web UI for self-serve client configurations, with optional auth.
+![GitHub last commit](https://img.shields.io/github/last-commit/EmbarkStudios/wg-ui?style=flat-square&color=informational) :red_circle:
+- [wg-easy/wg-easy](https://github.com/wg-easy/wg-easy) - The easiest way to run WireGuard VPN + Web-based Admin UI.
+![GitHub last commit](https://img.shields.io/github/last-commit/Wg-easy/wg-easy?style=flat-square&color=informational) :green_circle:
+- [wireguard-ui](https://github.com/ngoduykhanh/wireguard-ui) - Simple, have empty interfaces for authentication
+![GitHub last commit](https://img.shields.io/github/last-commit/ngoduykhanh/wireguard-ui?style=flat-square&color=informational) :yellow_circle:
+- [h44z/wg-portal](https://github.com/h44z/wg-portal) - Supports LDAP and more
+![GitHub last commit](https://img.shields.io/github/last-commit/h44z/wg-portal?style=flat-square&color=informational) :green_circle:
+- [brsyuksel/wghttp](https://github.com/brsyuksel/wghttp/) - A http server helps managing wireguard devices and peers on kernel level.
+![GitHub last commit](https://img.shields.io/github/last-commit/brsyuksel/wghttp?style=flat-square&color=informational) :green_circle:
 
-## Communities
+#### Desktop
 
-- [#wireguard on Libera](https://web.libera.chat/#wireguard) - IRC channel on Libera Chat.
-- [/r/WireGuard](https://www.reddit.com/r/WireGuard/) - Reddit community for WireGuard.
+- [network-manager-wireguard](https://github.com/max-moser/network-manager-wireguard) - Network-Manager VPN Plugin for WireGuard.
+![GitHub last commit](https://img.shields.io/github/last-commit/max-moser/network-manager-wireguard?style=flat-square&color=informational) :red_circle:
+- [WireGuardStatusbar](https://github.com/aequitas/macos-menubar-wireguard) - macOS menubar icon for WireGuard/wg-quick.
+![GitHub last commit](https://img.shields.io/github/last-commit/aequitas/macos-menubar-wireguard?style=flat-square&color=informational) :black_circle:
+- [TunnlTo/desktop-app](https://github.com/TunnlTo/desktop-app) - TunnlTo is a lightweight, fast, Windows WireGuard VPN client built for split tunneling.
+![GitHub last commit](https://img.shields.io/github/last-commit/TunnlTo/desktop-app?style=flat-square&color=informational) :green_circle:
 
-## Inactive projects
+#### Dashboards
 
-No commits for more than 18 months. They may still work well; check before you depend on them.
+- [Wireguard Dashboard](https://github.com/donaldzou/wireguard-dashboard) - A simple and easy to use WireGuard dashboard written in Python and Flask.
+![GitHub last commit](https://img.shields.io/github/last-commit/donaldzou/wireguard-dashboard?style=flat-square&color=informational) :green_circle:
 
-- [Autowire](https://github.com/elghazal-a/autowire) - Automatically configures WireGuard interfaces in distributed systems, with Consul as backend. Last commit 2022-02.
-- [ciniml/WireGuard-ESP32-Arduino](https://github.com/ciniml/WireGuard-ESP32-Arduino) - WireGuard implementation for ESP32 Arduino in C. Last commit 2024-04.
-- [Cloudblock](https://github.com/chadgeary/cloudblock) - Terraform and Ansible deployment of WireGuard, Pi-hole and DNS over HTTPS, in a cloud provider or locally. Last commit 2024-07.
-- [docker-wireguard-socks-proxy](https://github.com/kizzx2/docker-wireguard-socks-proxy) - Expose a WireGuard tunnel as a SOCKS5 proxy. Last commit 2019-10.
-- [EmbarkStudios/wg-ui](https://github.com/EmbarkStudios/wg-ui) - WireGuard web UI for self-serve client configurations, with optional authentication. Archived; last commit 2023-03.
-- [guard](https://github.com/stellarproject/guard) - A gRPC server for managing wireguard tunnels. Last commit 2021-05.
-- [HarvsG/WireGuardMeshes](https://github.com/HarvsG/WireGuardMeshes) - Compare WireGuard mesh tools. Last commit 2024-12.
-- [LNVPN](https://github.com/LightRider5/lnvpn) - WireGuard VPN provider with Lightning-only, pay-as-you-go payments. Last commit 2025-03.
-- [MindFlavor/prometheus_wireguard_exporter](https://github.com/MindFlavor/prometheus_wireguard_exporter) - A Prometheus exporter for WireGuard, very light on your server resources. Last commit 2023-10.
-- [MozWire](https://github.com/NilsIrl/MozWire) - Unofficial configuration manager for Mozilla VPN on Linux, macOS and other systems. Last commit 2025-01.
-- [muqiuq/wgcfghelp](https://github.com/muqiuq/wgcfghelp) - Single-binary CLI for roadwarrior peer management, config, QR code and MikroTik command generation. Last commit 2024-09.
-- [network-manager-wireguard](https://github.com/max-moser/network-manager-wireguard) - Network-Manager VPN Plugin for WireGuard. Last commit 2023-06.
-- [seashell/drago](https://github.com/seashell/drago) - Self-hosted configuration manager for secure network overlays across heterogeneous nodes, with a web UI. Last commit 2023-10.
-- [Subspace](https://github.com/subspacecommunity/subspace) - A simple WireGuard VPN server GUI. Last commit 2024-06.
-- [vx3r/wg-gen-web](https://github.com/vx3r/wg-gen-web) - Simple Web based configuration generator for WireGuard. Last commit 2024-05.
-- [wesher](https://github.com/costela/wesher) - Creates and manages an encrypted WireGuard mesh across a group of nodes. Last commit 2025-02.
-- [wg-make](https://github.com/tevino/wg-make) - Generates configurations for WireGuard peers from a single configuration file. Last commit 2020-06.
-- [wg-meshconf](https://github.com/k4yt3x/wg-meshconf) - WireGuard full mesh configuration generator. Last commit 2024-05.
-- [wgctl](https://github.com/apognu/wgctl) - Utility to configure and manage your WireGuard tunnels. Last commit 2023-03.
-- [wgctrl](https://github.com/WireGuard/wgctrl-go) - Go package for controlling WireGuard interfaces on multiple platforms. Last commit 2024-12.
-- [wgsd](https://github.com/jwhited/wgsd) - CoreDNS plugin that serves WireGuard peer information via DNS-SD (RFC 6763). Last commit 2023-12.
-- [wireguard-manager-and-api](https://github.com/Mawthuq-Software/wireguard-manager-and-api) - A tool for rotating the keys on peers to increase their privacy by removing their IP address from memory. Last commit 2022-06.
-- [wireguard-ui](https://github.com/ngoduykhanh/wireguard-ui) - Web UI for managing WireGuard server configuration and clients. Last commit 2024-08.
+### Development
 
-## FAQ
+#### Development Environment
 
-### Tailscale and WireGuard: what is the difference
+#### Testing
 
-Tailscale uses WireGuard for the encrypted tunnels and adds key distribution, NAT traversal, relays, identity and access rules on top. Plain WireGuard gives you the tunnel and leaves the rest to you. The guides section explains how Tailscale works under the hood.
+#### Boilerplate
 
-### Self-hosting Tailscale with Headscale
+### Homeserver
 
-The Tailscale client is open source, but its coordination server is a hosted service. Headscale is an independent, open-source implementation of that control server that works with Tailscale clients.
+### Services based on WireGuard
 
-### Easiest way to run your own WireGuard server
+#### Cloud Service
 
-For one server, an installer script or a web UI such as wg-easy is enough. Once you need many sites or devices with access rules, look at the mesh tools above.
+- [Warp](https://blog.cloudflare.com/1111-warp-better-vpn/) - A free WireGuard VPN from Cloudflare that's trying to fix mobile Internet performance and security.
+- [wgcf](https://github.com/ViRb3/wgcf) - Cross-platform, unofficial CLI for Cloudflare Warp.
+![GitHub last commit](https://img.shields.io/github/last-commit/ViRb3/wgcf?style=flat-square&color=informational) :green_circle:
 
-### Do you need a web UI
+#### VPN
 
-No. WireGuard works from the command line with `wg-quick`. A web UI helps when several people add and remove peers or when you want QR codes for phones.
+- [Mullvad](https://github.com/mullvad/mullvadvpn-app)
+![GitHub last commit](https://img.shields.io/github/last-commit/mullvad/mullvadvpn-app?style=flat-square&color=informational) :green_circle:
+- [MozWire](https://github.com/NilsIrl/MozWire) - An unofficial configuration manager giving Linux, macOS users (among others), access to Mozilla VPN.
+![GitHub last commit](https://img.shields.io/github/last-commit/NilsIrl/MozWire?style=flat-square&color=informational) :green_circle:
+- [LNVPN](https://github.com/LightRider5/lnvpn) - A wireguard VPN provider with Ligthning only payments, pay as you use.
+![GitHub last commit](https://img.shields.io/github/last-commit/LightRider5/lnvpn?style=flat-square&color=informational) :red_circle:
 
-### How to add your project
+### Extensions / Plugins
 
-Open a pull request or an issue; the rules are short and are in the contributing guide.
+- [wgsd](https://github.com/jwhited/wgsd) - A CoreDNS plugin that serves WireGuard peer information via DNS-SD (RFC6763) semantics. This enables use cases such as mesh networking, NAT-to-NAT connectivity, and dynamic discovery of WireGuard endpoint.
+![GitHub last commit](https://img.shields.io/github/last-commit/jwhited/wgsd?style=flat-square&color=informational) :yellow_circle:
 
-## Contributing
+### Optimization
 
-Contributions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first. This list continues [cedrickchee/awesome-wireguard](https://github.com/cedrickchee/awesome-wireguard), which is no longer maintained, under the same MIT license.
+- [nr-wg-mtu-finder](https://github.com/nitred/nr-wg-mtu-finder) - A Python project to help you find the optimal MTU values for WG server and WG peer that maximizes the upload or download speeds between a peer and server.
+![GitHub last commit](https://img.shields.io/github/last-commit/nitred/nr-wg-mtu-finder?style=flat-square&color=informational) :yellow_circle:
 
-More lists by the same maintainer: [Awesome GCP](https://github.com/LF3551/awesome-gcp) and [Awesome WebMCP Sites](https://github.com/LF3551/awesome-webmcp-sites). Maintained by [Aleksei Aleinikov](https://www.alekseialeinikov.com).
+### Language Bindings
+
+### Alternative Implementations
+
+Beside Jason Donenfeld's implementation of the WireGuard protocol, written in C and Go, other implementations include:
+
+- [boringtun](https://github.com/cloudflare/boringtun) - Userspace WireGuard implementation in Rust by Cloudflare.
+![GitHub last commit](https://img.shields.io/github/last-commit/cloudflare/boringtun?style=flat-square&color=informational) :yellow_circle:
+- [Matt Dunwoodie's implementation for OpenBSD, written in C](https://undeadly.org/cgi?action=article;sid=20200622052207).
+- [Ryota Ozaki's wg(4) implementation, for NetBSD, is written in C](https://man.netbsd.org/wg.4).
+- [smartalock/wireguard-lwip](https://github.com/smartalock/wireguard-lwip) - A C implementation of the WireGuard protocol intended to be used with the lwIP IP stack.
+![GitHub last commit](https://img.shields.io/github/last-commit/smartalock/wireguard-lwip?style=flat-square&color=informational) :yellow_circle:
+- [ciniml/WireGuard-ESP32-Arduino](https://github.com/ciniml/WireGuard-ESP32-Arduino) - WireGuard implementation for ESP32 Arduino in C.
+![GitHub last commit](https://img.shields.io/github/last-commit/ciniml/WireGuard-ESP32-Arduino?style=flat-square&color=informational) :red_circle:
+
+## Useful Resources
+
+### Blog Posts
+
+- [WireGuard: great protocol, but skip the Mac app](https://rachelbythebay.com/w/2020/12/24/wg/)
+- [WireGuard on Kubernetes with Adblocking](https://codingcoffee.dev/blog/wireguard_on_kubernetes_with_adblocking/)
+- [SSH and User-mode IP WireGuard](https://fly.io/blog/ssh-and-user-mode-ip-wireguard/)
+- [Setup and Adblocking VPN Using WireGuard and NextDNS](https://blog.paramdeo.com/2019/07/03/setup-an-adblocking-vpn-using-wireguard-and-nextdns.html)
+- [WireGuard Endpoint Discovery and NAT Traversal using DNS-SD](https://www.jordanwhited.com/posts/wireguard-endpoint-discovery-nat-traversal/)
+- [Taildrop was kind of easy, actually](https://tailscale.com/blog/2021-06-taildrop-was-easy/) - Taildrop was the main new feature launched in Tailscale v1.8.
+- [Using Tailscale for Authentication of Internal Tools](https://blog.cloud66.com/using-tailscale-for-authentication-of-internal-tools)
+- [IPv6 WireGuard Peering at Fly.io](https://fly.io/blog/ipv6-wireguard-peering/)
+- [Our User-Mode WireGuard Year](https://fly.io/blog/our-user-mode-wireguard-year/)
+- [Tunnel WireGuard via WebSockets](https://kirill888.github.io/notes/wireguard-via-websocket/) - Setting up WireGuard to work in restricted networks that block UDP traffic.
+- [Tailscale's human-scale networks are still controlled by Google and Microsoft](https://iliana.fyi/blog/tailscale-auth-and-threat-modeling/)
+- [How to access a peer's local network](https://iliasa.eu/wireguard-how-to-access-a-peers-local-network/) - A simple solution. There is no need of any configurations to set split-tunneling. The example shows how Peer B can route to Peer A through a WG server. Peer B can reach a specific network (subnet) behind Peer A.
+- [Routing Specific Docker Containers Through WireGuard VPN with systemd-networkd](https://www.eisfunke.com/article/docker-wireguard-systemd.html) - A simple solution for routing specific docker containers through a WireGuard VPN using only two simple systemd-networkd files, no cumbersome `wg` or `ip` calls.
+- [Decoding WireGuard with Wireshark](https://blog.salrashid.dev/articles/2022/wireguard_wireshark/) - A simple guide on how to inspect WireGuard packets in Wireshark.
+
+### Articles
+
+- [In-kernel WireGuard is on its way to FreeBSD and the pfSense router](https://arstechnica.com/gadgets/2021/03/in-kernel-wireguard-is-on-its-way-to-freebsd-and-the-pfsense-router/)
+- [It's Looking Like Android Could Be Embracing WireGuard - "A Sane VPN"](https://www.phoronix.com/scan.php?page=news_item&px=WireGuard-Android-GKI-Enabled)
+- [Tailscale Raises $100 Million Series B to Fix the Internet with its Zero Trust VPN for Modern DevOps Teams](https://www.businesswire.com/news/home/20220504005325/en)
+- [Identity management for WireGuard](https://lwn.net/SubscriberLink/910766/7678f8c4ede60928/)
+
+### Demos and Examples
+
+### Good Tips
+
+- [WireGuard Gotchas with Multiple Tunnels](https://casavant.org/2020/10/10/wireguard-fwmark.html) - WG has a bit of a trap/gotcha when running multiple independent tunnels, one of which has a default route associated with it.
+
+### Tutorials
+
+- [How to easily configure WireGuard](https://www.stavros.io/posts/how-to-configure-wireguard/)
+- [Getting Started with WireGuard](https://miguelmota.com/blog/getting-started-with-wireguard/)
+- [What They Don’t Tell You About Setting Up A WireGuard VPN](https://dev.to/tangramvision/what-they-don-t-tell-you-about-setting-up-a-wireguard-vpn-1h2g)
+- [Building a simple VPN with WireGuard with a Raspberry Pi as Server](https://snikt.net/blog/2020/01/29/building-a-simple-vpn-with-wireguard-with-a-raspberry-pi-as-server/)
+- [Setting up a home VPN server with Wireguard (macOS)](https://mikkel.hoegh.org/2019/11/01/home-vpn-server-wireguard/)
+- [Creating a VPN Gateway with a Unikernel running WireGuard](https://nanovms.com/dev/tutorials/running-nanos-wireguard-vpn-gateway)
+- [Directions for setting up a WireGuard bounce server](https://gitlab.com/ncmncm/wireguard-bounce-server)
+  > I find plenty of tutorials online for setting up the most basic Wireguard apparatus.
+  > Like most peoples', my machines are stuck behind NATs. To connect between NATted hosts, you need control of a host that is not, to keep up on what external addresses the NATs are presenting.
+  > The docs for WireGuard mention bounce servers, but say nothing about how to set one up.
+- [WireGuard VPN Road Warrior Setup](https://emanuelduss.ch/2018/09/29/wireguard-vpn-road-warrior-setup/) - The important feature of this setup is, split tunnelling.
+  > Either all traffic (default route) or only the traffic desired for the internal network can be routed through the VPN (split tunneling). This can be configured on the client.
+- [Routing Docker Host And Container Traffic Through WireGuard](https://www.linuxserver.io/blog/routing-docker-host-and-container-traffic-through-wireguard) using [WireGuard Docker image by linuxserver.io](https://github.com/linuxserver/docker-wireguard)
+- [WireGuard setup with Ansible](https://dev.to/tangramvision/exploring-ansible-via-setting-up-a-wireguard-vpn-3389) - A basic Ansible playbook for deploying a WireGuard server and (local) client.
+- [Fly-Tailscale-Exit](https://github.com/patte/fly-tailscale-exit) - Run your own VPN with global exit nodes with Fly.io, Tailscale and Github.
+
+### Videos
+
+- [WireGuard: Next Generation Abuse-Resistant Kernel Network Tunnel](https://www.youtube.com/watch?v=eYztYCbV_8U)- A good talk from the WireGuard developer and security researcher, Jason Donenfeld explaining what WireGuard can do and how it works. The talk examine both the cryptography and kernel implementation particulars of WireGuard and explore an offensive attack perspective on network tunnels.
+- [How To Build Your Own Wireguard VPN Server in The Cloud](https://www.youtube.com/watch?v=7yC-gJtl9mQ) - A good tutorial from Lawerence Systems regarding WireGuard.
+
+### Books
+
+### Podcasts and Interviews
+
+### Presentations
+
+- [Presentations by Jason A. Donenfeld](https://www.wireguard.com/presentations/) - A list of all Jason's presentations.
+
+### Newsletters
+
+## Uncategorized
+
+- [WebVM: Linux Virtualization in WebAssembly with Full Networking via Tailscale](https://leaningtech.com/webvm-virtual-machine-with-networking-via-tailscale/) - Run WireGuard and Tailscale in the browser. wireguard-go code compiled to Wasm. WebVM is proprietary WebAssembly-powered x86 virtualization tech. I'm genuinely curious how it compares to v86/Fabrice Bellard's JSLinux (like WebVM but free and opened-source).
+
+## Communities and Meetups
+
+### English
+
+- [/r/WireGuard](https://www.reddit.com/r/WireGuard/) - Official Reddit WireGuard.
+- [#wireguard on Libera](https://web.libera.chat/#wireguard) - Official IRC on Libera Chat.
+
+### Chinese
+
+## Contribute
+
+Contributions welcome! If you would like to contribute, please read the [contribution guidelines][contributing] first. It contains a lot of tips and guidelines to help keep things organized.
+
+_Future: Implement GitHub Actions to monitor and verify all the links with a simple [Node.js script](./scripts/pull_request.js)_
+
+## Copyright
+
+"WireGuard" and the "WireGuard" logo are registered trademarks of Jason A. Donenfeld.
+
+## License
+
+<details>
+
+<summary><b>Expand License</b></summary>
+
+This repository contains a variety of content; some developed by Cedric Chee, 
+and some from third-parties. The third-party content is distributed under the 
+license provided by those parties.
+
+*I am providing code and resources in this repository to you under an open 
+source license. Because this is my personal repository, the license you receive 
+to my code and resources is from me and not my employer.*
+
+The content developed by Cedric Chee is distributed under the following license:
+
+### Text
+
+The text content is released under the CC-BY-NC-ND license.
+Read more at [Creative Commons](https://creativecommons.org/licenses/by-nc-nd/3.0/us/legalcode).
+
+### Code
+
+The code in this repository is released under the [MIT license](LICENSE).
+</details>
+
+[editreadme]: https://github.com/cedrickchee/awesome-wireguard/edit/main/README.md
+[contributing]: https://github.com/cedrickchee/awesome-wireguard/blob/main/.github/CONTRIBUTING.md
